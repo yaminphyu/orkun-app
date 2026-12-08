@@ -1,0 +1,113 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+  --brand: #ffa51f;
+  --brand-dark: #ef9814;
+  --text: #171717;
+  --muted: #888888;
+  --surface: #ffffff;
+  --page: #f5f5f5;
+  --card: #f0f0f0;
+  --nav-height: 76px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; font-family: Inter, Arial, sans-serif; color: var(--text); }
+body { background: #fff; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+.app-shell {
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  position: relative;
+  background: #fff;
+  overflow: hidden;
+  padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom));
+}
+.home-header {
+  height: 234px;
+  background: var(--brand);
+  padding: calc(26px + env(safe-area-inset-top)) 22px 20px;
+  color: white;
+}
+.location-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.location-button {
+  min-width: 0; display: flex; align-items: center; gap: 14px;
+  border: 0; background: transparent; color: white; text-align: left; padding: 0;
+}
+.location-copy { display: flex; flex-direction: column; min-width: 0; gap: 3px; }
+.location-copy small { font-size: 13px; color: rgba(255,255,255,.76); }
+.location-copy strong { font-size: 17px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 245px; }
+.notification-button {
+  flex: 0 0 48px; width: 48px; height: 48px; border: 0; border-radius: 50%;
+  color: white; background: rgba(255,255,255,.18); display: grid; place-items: center;
+}
+.search-box {
+  margin-top: 27px; width: 100%; height: 70px; border-radius: 27px; background: #fff;
+  box-shadow: 0 4px 8px rgba(75,55,20,.22); display: flex; align-items: center; gap: 12px; padding: 0 18px;
+}
+.search-box input { border: 0; outline: 0; flex: 1; min-width: 0; color: #333; font-size: 16px; background: transparent; }
+.search-box input::placeholder { color: #bcbcbc; }
+.clear-search { border: 0; background: transparent; color: #777; font-size: 25px; }
+.home-content { min-height: calc(100dvh - 234px - var(--nav-height)); background: var(--page); position: relative; }
+.search-hint { padding: 20px; color: #777; font-size: 14px; }
+.help-fab {
+  position: fixed; z-index: 4; bottom: calc(var(--nav-height) + 28px + env(safe-area-inset-bottom));
+  right: max(calc((100vw - 560px) / 2 + 24px), 24px);
+  width: 76px; height: 76px; border: 1px solid #eee; border-radius: 50%; background: white;
+  box-shadow: 0 3px 12px rgba(0,0,0,.12); display: grid; place-items: center;
+}
+.mascot-face { font-size: 42px; }
+.help-dot { position: absolute; width: 15px; height: 15px; top: 7px; right: 6px; border: 1px solid #777; background: #fff; border-radius: 50%; }
+.bottom-nav {
+  position: fixed; z-index: 5; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 560px; min-height: var(--nav-height);
+  padding: 5px 7px calc(5px + env(safe-area-inset-bottom));
+  background: rgba(255,255,255,.98); box-shadow: 0 -3px 15px rgba(0,0,0,.07);
+  display: grid; grid-template-columns: repeat(5, 1fr);
+}
+.nav-item {
+  border: 0; background: transparent; color: #111; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 4px; font-size: 13px; position: relative; padding: 4px 0;
+}
+.nav-icon { height: 31px; display: grid; place-items: center; }
+.nav-item.active { color: #d89a34; }
+.nav-item.active::before { content: ""; position: absolute; top: 0; left: 18%; right: 18%; height: 3px; border-radius: 4px; background: var(--brand); }
+.profile-screen { min-height: calc(100dvh - var(--nav-height)); padding: calc(34px + env(safe-area-inset-top)) 22px 30px; background: #fff; }
+.profile-avatar-wrap { width: 148px; height: 148px; margin: 0 auto 9px; position: relative; }
+.profile-avatar {
+  width: 148px; height: 148px; border-radius: 50%; background: #f49a5d; color: white;
+  display: grid; place-items: center; font-size: 65px; font-weight: 600; overflow: hidden;
+}
+.edit-avatar { position: absolute; right: 1px; bottom: 5px; width: 37px; height: 37px; border: 0; border-radius: 50%; background: var(--brand); color: white; display: grid; place-items: center; }
+.telegram-greeting { text-align: center; color: #777; margin: 0 0 16px; font-size: 14px; }
+.profile-card { background: var(--card); border-radius: 3px; padding: 0 23px; margin-top: 9px; }
+.profile-row { width: 100%; min-height: 81px; border: 0; border-bottom: 1px solid #d1d1d1; background: transparent; color: #858585; display: flex; align-items: center; gap: 11px; text-align: left; padding: 0 3px; font-size: 16px; }
+.profile-row:last-child { border-bottom: 0; }
+.profile-row span { flex: 1; }
+.info-card { margin-top: 22px; }
+.version { color: #c9c9c9; text-align: center; font-size: 14px; margin: 17px 0 28px; }
+.login-button {
+  border: 0; border-radius: 40px; min-height: 68px; padding: 0 38px; margin: 0 auto;
+  background: var(--brand); color: white; font-size: 17px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  box-shadow: 0 3px 6px rgba(230,151,30,.16);
+}
+.empty-screen { min-height: calc(100dvh - var(--nav-height)); padding: 25vh 28px 40px; text-align: center; }
+.empty-icon { width: 76px; height: 76px; border-radius: 24px; margin: 0 auto 20px; background: #fff3df; color: var(--brand-dark); display: grid; place-items: center; }
+.empty-screen h1 { font-size: 21px; margin: 0 0 9px; }
+.empty-screen p { color: #888; font-size: 14px; line-height: 1.6; margin: 0 auto 22px; max-width: 280px; }
+.outline-button { border: 1px solid var(--brand); border-radius: 24px; background: white; color: #d88b0d; padding: 11px 22px; }
+.toast { position: fixed; z-index: 10; left: 50%; bottom: calc(var(--nav-height) + 18px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: #242424; color: white; border-radius: 22px; padding: 12px 17px; font-size: 13px; width: max-content; max-width: calc(100vw - 40px); box-shadow: 0 4px 16px rgba(0,0,0,.2); }
+@media (min-width: 600px) {
+  body { background: #ececec; }
+  .app-shell { box-shadow: 0 0 28px rgba(0,0,0,.08); }
+}
+@media (max-width: 380px) {
+  .home-header { padding-left: 16px; padding-right: 16px; }
+  .profile-screen { padding-left: 16px; padding-right: 16px; }
+  .profile-row { font-size: 14px; min-height: 72px; }
+  .nav-item { font-size: 11px; }
+}
